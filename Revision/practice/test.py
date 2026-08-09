@@ -46,32 +46,35 @@
 # --- Tuple Unpacking ---
 # Assign tuple values directly to variables
 
-fruits=('apple', 'banana', 'grape')
 
-my_fruit=list(fruits)
-print(my_fruit)
-
-my_fruit[0]='orange'
-
-print(my_fruit)
-
-my_fruit.append('kiwi')
-print(my_fruit)
-
-my_fruit.insert(0,'berry')
-print(my_fruit)
-
-fruits=tuple(my_fruit)
-print(fruits)
+# Q15. Take a tuple of (name, age) pairs.
+#      Example: (("Rahul", 25), ("Alice", 17), ("Bob", 30), ("Charlie", 15))
+#      Print only names of people who are 18 or above.
 
 
 
+# Q21. Take a tuple of numbers (1, 2, 3, 4, 5, 6, 7, 8, 9, 10).
+#      Print the numbers in reverse order without using slicing.
+
+# Q24. Take a tuple of (name, age, city) for 3 students.
+#      Print only students who are from "Hyderabad".
+
+# Q25. Take a tuple of numbers (1, 2, 3, 4, 5, 6, 7, 8, 9, 10).
+#      Split into two tuples — one for even, one for odd numbers.
+#      (use loop and convert back to tuple)
 
 
+numbers =(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+new_numbers=list(numbers)
+
+even=[]
+odd=[]
 
 
-
-
-
-
-    
+for num in numbers:
+    if num % 2==0:
+        even.append(num)
+    else:
+        odd.append(num)
+print(even)
+print(odd)

@@ -63,18 +63,15 @@
 #      Split into two tuples — one for even, one for odd numbers.
 #      (use loop and convert back to tuple)
 
+# Example 9 - merge two dictionaries
+dict1 = {"name": "Rahul", "age": 25}
+dict2 = {"city": "Hyderabad", "email": "rahul@gmail.com"}
 
-numbers =(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
-new_numbers=list(numbers)
+single_dict={}
+for key, value in dict1.items():
+    single_dict[key]=value
+for key,value in dict2.items():
+    single_dict[key]=value
+print(single_dict)
 
-even=[]
-odd=[]
 
-
-for num in numbers:
-    if num % 2==0:
-        even.append(num)
-    else:
-        odd.append(num)
-print(even)
-print(odd)

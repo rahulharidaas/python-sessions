@@ -134,4 +134,19 @@ for name , age, city in students:
 #      Split into two tuples — one for even, one for odd numbers.
 #      (use loop and convert back to tuple)
 
+numbers =(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+new_numbers=list(numbers)
+
+even=[]
+odd=[]
+
+
+for num in numbers:
+    if num % 2==0:
+        even.append(num)
+    else:
+        odd.append(num)
+print(even)
+print(odd)
+
 

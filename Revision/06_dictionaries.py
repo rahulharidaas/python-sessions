@@ -99,6 +99,12 @@ result = dict(zip(names, marks))
 print(result)   # {'Rahul': 85, 'Alice': 92, 'Bob': 78}
 
 
+# Key points:
+
+# zip() pairs lists together item by item
+# Stops at the shortest list if lengths differ
+# dict(zip(keys, values)) is the quickest way to create a dictionary from two lists
+
 # =============================
 # PRACTICE - Dictionaries
 # =============================

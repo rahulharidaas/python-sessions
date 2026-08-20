@@ -35,6 +35,8 @@ with open("notes.txt", "w") as file:
     file.write("Line 2: Learning file handling.\n")
     file.write("Line 3: Python is great!\n")
 
+print('file created')
+
 with open("notes.txt", "r") as file:
     content = file.read()
     print(content)

@@ -146,6 +146,11 @@ student = {
 with open("student.json", "w") as file:
     json.dump(student, file, indent=4)   # indent makes it readable
 
+# json.dump( WHAT_TO_SAVE,  WHERE_TO_SAVE,  HOW_TO_FORMAT )
+#             ↑              ↑               ↑
+#           student         file            indent=4
+
+
 print("JSON file written!")
 
 # --- Reading JSON ---

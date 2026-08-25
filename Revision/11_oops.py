@@ -1,0 +1,270 @@
+# =============================
+# REVISION - OOP (Object Oriented Programming)
+# =============================
+
+# --- What is OOP? ---
+# OOP is a way of writing code by grouping related data and functions together.
+# Instead of loose variables and functions, you create OBJECTS.
+# An object has:
+#   - Attributes (data)  → name, age, balance
+#   - Methods (actions)  → deposit(), withdraw(), greet()
+
+
+# =============================
+# 1. Classes & Objects
+# =============================
+
+# A CLASS is a blueprint — like a template.
+# An OBJECT is created from that blueprint — the real thing.
+
+# Blueprint (class):
+class Dog:
+    def __init__(self, name, age):    # __init__ runs when object is created
+        self.name = name              # attribute
+        self.age = age                # attribute
+
+    def bark(self):                   # method
+        print(f"{self.name} says: Woof!")
+
+# Creating objects from the class:
+dog1 = Dog("Bruno", 3)
+dog2 = Dog("Max", 5)
+
+print(dog1.name)    # Bruno
+print(dog2.age)     # 5
+dog1.bark()         # Bruno says: Woof!
+dog2.bark()         # Max says: Woof!
+
+
+# =============================
+# 2. __init__ and self
+# =============================
+
+# __init__ → constructor — runs automatically when object is created
+# self     → refers to the current object being created
+
+class Student:
+    def __init__(self, name, age, grade):
+        self.name = name
+        self.age = age
+        self.grade = grade
+
+    def introduce(self):
+        print(f"I am {self.name}, {self.age} years old. Grade: {self.grade}")
+
+s1 = Student("Rahul", 25, "A")
+s2 = Student("Alice", 22, "B")
+
+s1.introduce()   # I am Rahul, 25 years old. Grade: A
+s2.introduce()   # I am Alice, 22 years old. Grade: B
+
+
+# =============================
+# 3. __str__ method
+# =============================
+
+# __str__ defines what prints when you print an object
+
+class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def __str__(self):
+        return f"Student: {self.name}, Age: {self.age}"
+
+s = Student("Rahul", 25)
+print(s)    # Student: Rahul, Age: 25  (uses __str__)
+
+
+# =============================
+# 4. Encapsulation
+# =============================
+
+# Encapsulation = hiding data inside a class
+# Use _ (protected) or __ (private) to restrict access
+
+class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance    # private — cannot access directly outside
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount > self.__balance:
+            print("Insufficient funds!")
+        else:
+            self.__balance -= amount
+
+    def get_balance(self):          # controlled access via method
+        return self.__balance
+
+acc = BankAccount("Rahul", 1000)
+acc.deposit(500)
+acc.withdraw(200)
+print(acc.get_balance())    # 1300
+# print(acc.__balance)      # ERROR! private variable
+
+
+# =============================
+# 5. Inheritance
+# =============================
+
+# Inheritance = child class gets all attributes and methods of parent class
+
+class Animal:                       # Parent class
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        print(f"{self.name} makes a sound")
+
+class Dog(Animal):                  # Child class — inherits from Animal
+    def speak(self):                # overrides parent method
+        print(f"{self.name} says: Woof!")
+
+class Cat(Animal):                  # Child class
+    def speak(self):
+        print(f"{self.name} says: Meow!")
+
+d = Dog("Bruno")
+c = Cat("Whiskers")
+
+d.speak()   # Bruno says: Woof!
+c.speak()   # Whiskers says: Meow!
+
+
+# =============================
+# 6. super()
+# =============================
+
+# super() calls the parent class method
+
+class Animal:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+class Dog(Animal):
+    def __init__(self, name, age, breed):
+        super().__init__(name, age)   # calls Animal's __init__
+        self.breed = breed            # adds extra attribute
+
+    def info(self):
+        print(f"{self.name}, Age: {self.age}, Breed: {self.breed}")
+
+d = Dog("Bruno", 3, "Labrador")
+d.info()    # Bruno, Age: 3, Breed: Labrador
+
+
+# =============================
+# 7. Polymorphism
+# =============================
+
+# Polymorphism = same method name, different behaviour in different classes
+
+class Shape:
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+shapes = [Circle(5), Rectangle(4, 6)]
+
+for shape in shapes:
+    print(shape.area())   # same method, different result!
+# 78.5
+# 24
+
+
+# =============================
+# 8. Abstract Classes
+# =============================
+
+# Abstract class = a class that cannot be created directly
+# Forces child classes to implement certain methods
+
+from abc import ABC, abstractmethod
+
+class Shape(ABC):                   # abstract class
+    @abstractmethod
+    def area(self):                 # must be implemented by child
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius ** 2
+
+# s = Shape()    # ERROR! Cannot create abstract class directly
+c = Circle(5)
+print(c.area())  # 78.5
+
+
+# =============================
+# 9. Class Variables
+# =============================
+
+# Class variable = shared across ALL objects of the class
+
+class Student:
+    school = "Python Academy"       # class variable — shared by all
+
+    def __init__(self, name):
+        self.name = name            # instance variable — unique per object
+
+s1 = Student("Rahul")
+s2 = Student("Alice")
+
+print(s1.school)    # Python Academy
+print(s2.school)    # Python Academy
+print(Student.school)  # Python Academy — access via class name
+
+Student.school = "New Academy"   # change for ALL objects
+print(s1.school)    # New Academy
+print(s2.school)    # New Academy
+
+
+# =============================
+# PRACTICE - OOP
+# =============================
+
+# Q1. Create a class Car with attributes: brand, model, year.
+#     Add a method display() that prints all details.
+#     Create 2 car objects and call display().
+
+# Q2. Create a class BankAccount with:
+#     - balance (private)
+#     - deposit(amount) method
+#     - withdraw(amount) method — check if sufficient funds
+#     - get_balance() method
+
+# Q3. Create a parent class Animal with speak() method.
+#     Create child classes Dog, Cat, Cow — each overrides speak().
+#     Loop through a list of animals and call speak() on each.
+
+# Q4. Create an abstract class Shape with abstract method area().
+#     Create Circle and Rectangle classes that implement area().
+
+# Q5. Create a class Student with a class variable school_name.
+#     Each student has name and marks.
+#     Add a method result() that prints pass/fail based on marks.
+
+# Write your answers below:

@@ -87,6 +87,43 @@ print(cart.total())
 #      - display()               → prints all subjects and marks
 
 # =============================
+# MORE PRACTICE - Classes & Objects (Medium)
+# =============================
+
+# Q11. Create a class Circle with radius.
+#      Add methods:
+#      - area()         → returns 3.14 * radius * radius
+#      - circumference() → returns 2 * 3.14 * radius
+#      - is_bigger(other) → compares two circles, prints which is bigger
+
+# Q12. Create a class TodoList with an empty list of tasks.
+#      Add methods:
+#      - add_task(task)     → adds task to list
+#      - complete_task(task) → removes task if exists, else "Task not found"
+#      - show_tasks()       → prints all pending tasks with numbering (1. task1, 2. task2)
+#      - count()            → returns number of pending tasks
+
+# Q13. Create a class Movie with title, director, rating (0-10).
+#      Add methods:
+#      - is_good()    → returns True if rating >= 7, else False
+#      - display()    → prints all details + "Good movie!" or "Average movie"
+
+# Q14. Create a class Wallet with owner and balance.
+#      Add methods:
+#      - add_money(amount)   → adds to balance
+#      - spend(amount)       → subtracts if enough balance, else "Insufficient funds"
+#      - transfer(amount, other_wallet) → moves money from this wallet to another
+#      - display()           → prints owner and balance
+
+# Q15. Create a class Classroom with subject and a dictionary of students and marks.
+#      (starts with empty dictionary)
+#      Add methods:
+#      - add_student(name, marks)  → adds to dictionary
+#      - top_student()             → returns name with highest marks
+#      - class_average()           → returns average of all marks
+#      - pass_list()               → prints names of students with marks >= 50
+
+# =============================
 # PRACTICE - Encapsulation
 # =============================
 
@@ -147,3 +184,12 @@ s1 = Student("Rahul", {"Math": 85, "Science": 90, "English": 78})
 print(s1.highest())
 print(s1.lowest())
 s1.display()
+
+
+salaries = {"Rahul": 50000, "Alice": 75000, "Bob": 60000}
+
+print(max(salaries, key=salaries.get))
+# 1. salaries gives keys    → "Rahul", "Alice", "Bob"
+# 2. salaries.get() fetches → 50000,   75000,   60000
+# 3. max() compares         → 75000 is biggest
+# 4. max() returns          → "Alice"

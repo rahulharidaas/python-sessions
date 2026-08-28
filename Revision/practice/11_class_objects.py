@@ -103,10 +103,62 @@ print(cart.total())
 #      - show_tasks()       → prints all pending tasks with numbering (1. task1, 2. task2)
 #      - count()            → returns number of pending tasks
 
+class TodoList:
+    def __init__(self):
+        self.task=[]
+    def add_task(self, item):
+      self.task.append(item)
+    def remove_task(self, item):
+       if item in self.task:
+          self.task.remove(item)
+          print("Item has been removed")
+       else:
+          print("item not  found")
+    def show_task(self):
+       for index , item in enumerate(self.task,1):
+          print(f"{index} . {item}")
+
+
+todo = TodoList()
+todo.add_task("Buy milk")
+todo.add_task("Do laundry")
+todo.add_task("Study Python")
+todo.show_task()
+todo.remove_task("Do laundry")
+todo.show_task()
+
+    
+
 # Q13. Create a class Movie with title, director, rating (0-10).
 #      Add methods:
 #      - is_good()    → returns True if rating >= 7, else False
 #      - display()    → prints all details + "Good movie!" or "Average movie"
+
+
+class Movie:
+    def __init__(self, title, director , rating):
+        self.title=title
+        self.director=director
+        self.rating=rating
+
+    def is_good(self):
+        if self.rating >= 9:
+            return True 
+        else:
+            return False
+    def display(self):
+        print(f"{self.title} -{self.director}-{self.rating}")
+        if self.is_good() is True:
+            print("Good Movie")
+        else:
+            print("Average Movie")
+
+m1 = Movie("Interstellar", "Christopher Nolan", 9)
+m2 = Movie("Cats", "Tom Hooper", 3)
+
+m1.display()
+m2.display()
+
 
 # Q14. Create a class Wallet with owner and balance.
 #      Add methods:
@@ -115,6 +167,35 @@ print(cart.total())
 #      - transfer(amount, other_wallet) → moves money from this wallet to another
 #      - display()           → prints owner and balance
 
+
+class Wallet:
+    def __init__(self, owner ,balance):
+        self.owner=owner
+        self.balance=balance
+    def add_money(self, amount):
+        self.balance+=amount
+    def spend(self , amount):
+        if amount>self.balance:
+            print("Insufficient fund")
+        else:
+         self.balance-=amount
+    def transfer(self,amount, other_wallet):
+        if amount>self.balance:
+                    print("Insufficient fund")
+        else:
+            self.balance-=amount
+            other_wallet.balance+=amount
+            print("Amount has been transferred")
+    def display(self):
+        print(f"{self.owner}-{self.balance}")
+
+w1 = Wallet("Rahul", 1000)
+w2 = Wallet("Alice", 500)
+w1.transfer(300, w2)
+w1.display()
+w2.display()
+
+
 # Q15. Create a class Classroom with subject and a dictionary of students and marks.
 #      (starts with empty dictionary)
 #      Add methods:
@@ -122,6 +203,35 @@ print(cart.total())
 #      - top_student()             → returns name with highest marks
 #      - class_average()           → returns average of all marks
 #      - pass_list()               → prints names of students with marks >= 50
+
+
+class Classroom:
+    def __init__(self, subject):
+        self.subject=subject
+        self.student={}
+
+    def add_student(self, name ,mark):
+        self.student[name]=mark
+    def top_student(self):
+        return max(self.student, key=self.student.get)
+    def class_average(self):
+        return sum(self.student.values())/len(self.student)
+    def pass_list(self):
+        for name , marks in self.student.items():
+            if marks >=50:
+                print(name)
+
+
+
+c1 = Classroom("Math")
+c1.add_student("Rahul", 85)
+c1.add_student("Alice", 42)
+c1.add_student("Bob", 91)
+c1.add_student("Riya", 38)
+
+print(c1.top_student())
+print(c1.class_average())
+c1.pass_list()
 
 # =============================
 # PRACTICE - Encapsulation

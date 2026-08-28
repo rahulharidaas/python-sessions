@@ -113,27 +113,79 @@ print(acc.get_balance())    # 1300
 # =============================
 
 # Inheritance = child class gets all attributes and methods of parent class
+# Syntax: class Child(Parent):
 
 class Animal:                       # Parent class
     def __init__(self, name):
         self.name = name
 
+    def eat(self):
+        print(f"{self.name} is eating")
+
     def speak(self):
         print(f"{self.name} makes a sound")
 
 class Dog(Animal):                  # Child class — inherits from Animal
-    def speak(self):                # overrides parent method
+    def bark(self):
         print(f"{self.name} says: Woof!")
 
-class Cat(Animal):                  # Child class
-    def speak(self):
-        print(f"{self.name} says: Meow!")
-
 d = Dog("Bruno")
-c = Cat("Whiskers")
+d.eat()     # Bruno is eating   ← from Animal, not written in Dog!
+d.speak()   # Bruno makes a sound ← from Animal
+d.bark()    # Bruno says: Woof! ← Dog's own method
 
-d.speak()   # Bruno says: Woof!
-c.speak()   # Whiskers says: Meow!
+
+# =============================
+# 5b. Method Overriding
+# =============================
+
+# Child class can REPLACE a parent method with its own version
+
+class Animal:
+    def speak(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    def speak(self):                # overrides parent's speak()
+        print("Dog says Woof!")
+
+class Cat(Animal):
+    def speak(self):                # overrides parent's speak()
+        print("Cat says Meow!")
+
+a = Animal()
+d = Dog()
+c = Cat()
+
+a.speak()   # Animal makes a sound
+d.speak()   # Dog says Woof!
+c.speak()   # Cat says Meow!
+
+
+# =============================
+# 5c. Child class with its own __init__
+# =============================
+
+# If child needs extra attributes, define its own __init__
+
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print(f"{self.name} is eating")
+
+class Dog(Animal):
+    def __init__(self, name, breed):    # extra attribute: breed
+        self.name = name                # repeating Animal's work (use super() to avoid this)
+        self.breed = breed
+
+    def info(self):
+        print(f"{self.name} - {self.breed}")
+
+d = Dog("Bruno", "Labrador")
+d.eat()    # Bruno is eating  ← from Animal
+d.info()   # Bruno - Labrador ← Dog's own method
 
 
 # =============================
@@ -141,6 +193,7 @@ c.speak()   # Whiskers says: Meow!
 # =============================
 
 # super() calls the parent class method
+# Avoids repeating parent's __init__ code in child
 
 class Animal:
     def __init__(self, name, age):

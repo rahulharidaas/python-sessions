@@ -105,4 +105,57 @@
 #      Add a method give_raise(percent) in parent — both child classes inherit it.
 #      Create objects, give raises, and display updated details.
 
+# =============================
+# PRACTICE - super()
+# =============================
+
+# --- MEDIUM ---
+
+# Q16. Create a parent class Person with name and age.
+#      Create a child class Student using super() to pass name and age.
+#      Student adds grade attribute.
+#      Add display() that prints name, age and grade.
+
+# Q17. Create a parent class Vehicle with brand and speed.
+#      Create a child class Car using super() — adds color attribute.
+#      Add display() that prints brand, speed and color.
+
+# Q18. Create a parent class Animal with name.
+#      Add speak() that prints "<name> makes a sound".
+#      Create child class Dog using super() — adds breed attribute.
+#      Dog overrides speak(): first calls super().speak(), then prints
+#      "<name> is a <breed> and says Woof!"
+
+# Q19. Create a parent class BankAccount with owner and balance.
+#      Add deposit() and display() methods.
+#      Create child class SavingsAccount using super() — adds interest_rate.
+#      Add add_interest() that increases balance by interest_rate percent.
+#      Call display() before and after adding interest.
+
+# --- HARD ---
+
+# Q20. Create a parent class Employee with name, department, salary.
+#      Add display() that prints all three.
+#      Create child classes Manager and Intern — both use super().
+#      Manager adds team_size — overrides display() by calling super().display()
+#      then prints "Manages a team of <team_size>".
+#      Intern adds duration — overrides display() by calling super().display()
+#      then prints "Internship duration: <duration> months".
+#      Create objects of both and call display().
+
+# Q21. Create a parent class Shape with color.
+#      Add describe() that prints "A <color> shape".
+#      Create child classes Circle and Rectangle — both use super().
+#      Circle adds radius — overrides describe() by calling super().describe()
+#      then prints area.
+#      Rectangle adds width and height — overrides describe() similarly.
+#      Create objects and call describe() on each.
+
+# Q22. Create a parent class LibraryItem with title, author, year.
+#      Add info() that prints all three.
+#      Create child classes Book and Magazine — both use super().
+#      Book adds pages — overrides info() calling super().info() then prints pages.
+#      Magazine adds issue — overrides info() calling super().info() then prints issue.
+#      Store both in a list and call info() on each.
+
 # Write your answers below:

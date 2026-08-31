@@ -189,12 +189,45 @@ d.info()   # Bruno - Labrador ← Dog's own method
 
 
 # =============================
+# 5d. MRO — Method Resolution Order
+# =============================
+
+# When you call a method, Python searches in this order:
+# 1. Child class first
+# 2. Parent class next
+# 3. AttributeError if not found anywhere
+
+class Animal:
+    def eat(self):
+        print("eating")
+
+class Dog(Animal):
+    def bark(self):
+        print("woof")
+
+d = Dog("Bruno")
+d.bark()   # found in Dog → uses Dog's version
+d.eat()    # not in Dog → goes to Animal → found → uses Animal's version
+# d.fly()  # not in Dog, not in Animal → AttributeError!
+
+# See the MRO of any class:
+print(Dog.__mro__)
+# (<class 'Dog'>, <class 'Animal'>, <class 'object'>)
+
+
+# =============================
 # 6. super()
 # =============================
 
-# super() calls the parent class method
-# Avoids repeating parent's __init__ code in child
+# super() avoids repeating parent's code in child
 
+# --- Without super() — repetition ---
+class Dog_old(Animal):
+    def __init__(self, name, breed):
+        self.name = name    # repeating Animal's work
+        self.breed = breed
+
+# --- With super() — clean ---
 class Animal:
     def __init__(self, name, age):
         self.name = name
@@ -202,14 +235,35 @@ class Animal:
 
 class Dog(Animal):
     def __init__(self, name, age, breed):
-        super().__init__(name, age)   # calls Animal's __init__
-        self.breed = breed            # adds extra attribute
+        super().__init__(name, age)   # calls Animal's __init__ → sets name and age
+        self.breed = breed            # only add the extra attribute
 
     def info(self):
         print(f"{self.name}, Age: {self.age}, Breed: {self.breed}")
 
 d = Dog("Bruno", 3, "Labrador")
 d.info()    # Bruno, Age: 3, Breed: Labrador
+
+
+# --- super() to call parent method (not just __init__) ---
+
+class Animal:
+    def speak(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    def speak(self):
+        super().speak()           # calls Animal's speak() first
+        print("Dog says Woof!")   # then adds its own
+
+d = Dog()
+d.speak()
+# Animal makes a sound
+# Dog says Woof!
+
+# Summary:
+# super().__init__(...) → calls parent's constructor
+# super().method()      → calls parent's method
 
 
 # =============================

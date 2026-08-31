@@ -101,21 +101,43 @@
 # a.eat()
 
 
-class Vehicle:
-    def __init__(self, name, speed):
-        self.name=name
-        self.speed=speed
-    def info(self):
-        print(f"{self.name}- {self.speed}")
-class Bike(Vehicle):
-    def wheelie(self):
-        print("doing a wheelie")
-    def info(self):
-        print("i have changed the data")
+# class Vehicle:
+#     def __init__(self, name, speed):
+#         self.name=name
+#         self.speed=speed
+#     def info(self):
+#         print(f"{self.name}- {self.speed}")
+# class Bike(Vehicle):
+#     def wheelie(self):
+#         print("doing a wheelie")
+#     def info(self):
+#         print("i have changed the data")
 
-b=Bike("Honda", 20)
-b.info()
-b.wheelie()
+# b=Bike("Honda", 20)
+# b.info()
+# b.wheelie()
 
 
 
+
+
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+class Dog(Animal):
+    def __init__(self, name, breed):    # Dog needs breed
+        self.name = name
+        self.breed = breed
+
+class Cat(Animal):
+    def __init__(self, name, color):    # Cat needs color
+        self.name = name
+        self.color = color
+
+class Bird(Animal):
+    pass                                # Bird needs nothing extra — no __init__
+
+d = Dog("Bruno", "Labrador")
+c = Cat("Whiskers", "White")
+b = Bird("Tweety")                     # uses Animal's __init__

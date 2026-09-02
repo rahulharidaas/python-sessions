@@ -270,7 +270,31 @@ d.speak()
 # 7. Polymorphism
 # =============================
 
-# Polymorphism = same method name, different behaviour in different classes
+# Polymorphism = same method name, different behaviour depending on the object
+# Real power: loop through different objects, call same method on all
+
+class Dog:
+    def speak(self):
+        print("Woof!")
+
+class Cat:
+    def speak(self):
+        print("Meow!")
+
+class Cow:
+    def speak(self):
+        print("Moo!")
+
+animals = [Dog(), Cat(), Cow()]
+
+for animal in animals:
+    animal.speak()    # same method call — different output each time!
+# Woof!
+# Meow!
+# Moo!
+
+
+# --- Polymorphism with inheritance ---
 
 class Shape:
     def area(self):

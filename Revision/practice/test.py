@@ -405,14 +405,49 @@
 # i.display()
 
 
-class Dog:
-    def speak(self):
-        print("Dogs says woof")
-class Cat:
-    def speak(self):
-        print("cat says meow")
+# class Dog:
+#     def speak(self):
+#         print("Dogs says woof")
+# class Cat:
+#     def speak(self):
+#         print("cat says meow")
 
-pets=[Dog(), Cat()]
-for p in pets:
-    p.speak()
+# pets=[Dog(), Cat()]
+# for p in pets:
+#     p.speak()
     
+
+
+
+
+# Q15. Create a parent class Discount with price.
+#      Add apply_discount() that returns price unchanged.
+#      Create child classes SeasonalDiscount (10% off),
+#      MemberDiscount (20% off), ClearanceDiscount (50% off).
+#      Each overrides apply_discount() with correct calculation.
+#      Store in a list, loop through and print original price and discounted price.
+
+class Discount:
+    def __init__(self,price):
+        self.price=price
+    def apply_discount(self):
+        print (self.price)
+class SeasonalDiscount(Discount):
+    def apply_discount(self):
+        print(self.price * 0.10)
+
+class MemberDiscount(Discount):
+    def apply_discount(self):
+            print (self.price * 0.20)
+
+
+class  ClearanceDiscount(Discount):
+      def apply_discount(self):
+                 print(self.price * 0.50)
+
+
+disc=[SeasonalDiscount(1000),MemberDiscount(1000), ClearanceDiscount(1000)]
+for d in disc:
+     d.apply_discount()
+     
+

@@ -330,25 +330,96 @@ for shape in shapes:
 # =============================
 
 # Abstract class = a class that cannot be created directly
-# Forces child classes to implement certain methods
+# It is a BLUEPRINT for other classes
+# Forces every child class to implement certain methods
+
+# Why use it?
+# Without abstract class — child class can forget to implement a method
+# With abstract class — Python throws an error if child forgets
 
 from abc import ABC, abstractmethod
 
-class Shape(ABC):                   # abstract class
+# --- Basic Example ---
+
+class Shape(ABC):                   # inherits from ABC → becomes abstract
     @abstractmethod
-    def area(self):                 # must be implemented by child
+    def area(self):                 # abstract method — child MUST implement this
+        pass
+
+    @abstractmethod
+    def perimeter(self):            # another abstract method
         pass
 
 class Circle(Shape):
     def __init__(self, radius):
         self.radius = radius
 
-    def area(self):
+    def area(self):                 # implementing abstract method
         return 3.14 * self.radius ** 2
 
-# s = Shape()    # ERROR! Cannot create abstract class directly
+    def perimeter(self):
+        return 2 * 3.14 * self.radius
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+# s = Shape()       # ERROR! Cannot create object from abstract class
 c = Circle(5)
-print(c.area())  # 78.5
+r = Rectangle(4, 6)
+
+print(c.area())       # 78.5
+print(r.perimeter())  # 20
+
+
+# --- What happens if child forgets to implement? ---
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+    # perimeter() not implemented!
+
+# t = Triangle(3, 4)   # ERROR! Triangle missing perimeter() — Python won't allow it
+
+
+# --- Abstract class CAN have regular methods too ---
+
+class Animal(ABC):
+    def __init__(self, name):
+        self.name = name
+
+    @abstractmethod
+    def speak(self):                # child must implement this
+        pass
+
+    def breathe(self):              # regular method — child gets it for free
+        print(f"{self.name} is breathing")
+
+class Dog(Animal):
+    def speak(self):
+        print(f"{self.name} says Woof!")
+
+d = Dog("Bruno")
+d.speak()       # Bruno says Woof!
+d.breathe()     # Bruno is breathing  ← inherited from Animal
+
+# Summary:
+# ABC             → makes a class abstract
+# @abstractmethod → marks a method that child MUST implement
+# Regular methods in abstract class → inherited as usual
+# Cannot create object of abstract class directly
 
 
 # =============================

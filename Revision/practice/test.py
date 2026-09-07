@@ -405,6 +405,9 @@
 # i.display()
 
 
+
+
+
 # class Dog:
 #     def speak(self):
 #         print("Dogs says woof")
@@ -427,27 +430,69 @@
 #      Each overrides apply_discount() with correct calculation.
 #      Store in a list, loop through and print original price and discounted price.
 
-class Discount:
-    def __init__(self,price):
-        self.price=price
-    def apply_discount(self):
-        print (self.price)
-class SeasonalDiscount(Discount):
-    def apply_discount(self):
-        print(self.price * 0.10)
+# class Discount:
+#     def __init__(self,price):
+#         self.price=price
+#     def apply_discount(self):
+#         print (self.price)
+# class SeasonalDiscount(Discount):
+#     def apply_discount(self):
+#         print(self.price * 0.10)
 
-class MemberDiscount(Discount):
-    def apply_discount(self):
-            print (self.price * 0.20)
-
-
-class  ClearanceDiscount(Discount):
-      def apply_discount(self):
-                 print(self.price * 0.50)
+# class MemberDiscount(Discount):
+#     def apply_discount(self):
+#             print (self.price * 0.20)
 
 
-disc=[SeasonalDiscount(1000),MemberDiscount(1000), ClearanceDiscount(1000)]
-for d in disc:
-     d.apply_discount()
-     
+# class  ClearanceDiscount(Discount):
+#       def apply_discount(self):
+#                  print(self.price * 0.50)
 
+
+# disc=[SeasonalDiscount(1000),MemberDiscount(1000), ClearanceDiscount(1000)]
+# for d in disc:
+#      d.apply_discount()
+
+
+# class Food:
+#     def __init__(self, name , price):
+#         self.name=name
+#         self.price=price
+#     def calories(self):
+#         return 0
+#     def display(self):
+#         print(f"{self. name}  - {self.price} - {self.calories()}")
+# class Pizza(Food):
+#     def calories(self):
+#         return 300
+# class Burger(Food):
+#     def calories(self):
+#         return 250
+
+# items=[Pizza("Dominos", 2000), Burger("KFC", 300)]
+# for item in items:
+#     item.display()
+
+
+class Game:
+    def __init__(self, title):
+        self.title=title
+    def start(self):
+            print(self.title)
+    def score(self,level):
+        return 0
+class ActionGame(Game):
+    def score(self, level):
+        return level * 100
+class PuzzleGame(Game):
+    def score(self, level):
+        return level * 50
+class RacingGame(Game):
+    def score(self, level):
+        return level * 75
+
+
+
+games=[ActionGame("Kiing kong"), PuzzleGame("Puzzle"), RacingGame("racecar")]
+for game in games:
+    print(f"{game.title}-{game.score(5)}")

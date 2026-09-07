@@ -253,11 +253,42 @@ for d in disc:
 #      to add its own tagline after the basic info.
 #      Store in a list and loop calling info() on each.
 
+
+
+class Bank:
+    def __init__(self, name , interest_rate):
+        self.name=name
+        self.interest_rate=interest_rate
+    def info(self):
+        print(f"{self.name } - {self.interest_rate}")
+
+class SBI(Bank):
+    def __init__(self, name , interest_rate):
+        self.name=name
+        self.interest_rate=interest_rate
+    def info(self):
+        print(f"{self.name } - {self.interest_rate} | India's Largest Bank ")
+class ICICI(Bank):
+    def __init__(self, name , interest_rate):
+            self.name=name
+            self.interest_rate=interest_rate
+    def info(self):
+            print(f"{self.name } - {self.interest_rate} | We understand your world")
+
+
+banks=[SBI("SBI", 7), ICICI("ICICI", 8)]
+for bank in banks:
+    bank.info()
+
+
+
 # Q18. Create a parent class Transport with speed.
 #      Add describe() that prints "Speed: <speed> km/h".
 #      Create child classes Train, Plane, Ship — each overrides describe()
 #      to include its own mode of travel message + speed.
 #      Store in a list and loop calling describe() on each.
+
+
 
 # Q19. Create a parent class Exam with subject and marks.
 #      Add result() that prints "Pass" if marks >= 50, else "Fail".
@@ -284,6 +315,32 @@ for d in disc:
 #      Each overrides fuel_cost().
 #      Store in a list, loop through and print brand + fuel cost for 100 km.
 
+
+class Vehicle:
+    def __init__(self, brand , speed):
+        self.brand=brand 
+        self.speed=speed
+    def move(self):
+        print(f"{self.brand} is moving")
+    def fuel_cost(self):
+        return 0 
+class Car(Vehicle):
+    
+    def fuel_cost(self, km):
+        return km * 5
+
+class Bike(Vehicle):
+    def fuel_cost(self, km):
+        return km * 2
+class Truck(Vehicle):
+    def fuel_cost(self, km):
+        return km * 10
+
+vehicles=[Car("Toyota",10), Bike("Honda",10), Truck("TATA" ,10)]
+for v in vehicles:
+    print (f"{v.brand}-{v.fuel_cost(10)}")
+
+
 # Q22. Create a parent class Employee with name and salary.
 #      Add tax() that returns 0.
 #      Add net_salary() that returns salary - tax() — defined in parent only.
@@ -292,12 +349,57 @@ for d in disc:
 #      Each overrides only tax().
 #      Store in a list, loop through and print name + net_salary().
 
+class Employee:
+    def __init__(self, name , salary):
+        self.name=name
+        self.salary=salary
+    def tax(self):
+        return 0 
+    def net_salary(self):
+        return self.salary-self.tax()
+class Manager(Employee):
+    def tax(self):
+        return self.salary * .30
+class Developer(Employee):
+    def tax(self,):
+        return self.salary *.20
+class Intern(Employee):
+    def tax(self):
+        return self.salary  * .05
+
+users=[Manager("Rahul", 100000), Developer("Meena", 50000), Intern("ram",30000)]
+
+for user in users:
+    print(f"{user.name}-{user.net_salary()}")
+
 # Q23. Create a parent class Food with name and price.
 #      Add calories() that returns 0.
 #      Add display() that prints name, price, and calories — defined in parent.
 #      Create child classes Pizza (calories = 300), Burger (calories = 250),
 #      Salad (calories = 80). Each overrides only calories().
 #      Store in a list and loop calling display() on each.
+
+class Food:
+    def __init__(self, name , price):
+        self.name=name
+        self.price=price
+    def calories(self):
+        return 0
+    def display(self):
+        print(f"{self. name}  - {self.price} - {self.calories()}")
+class Pizza(Food):
+    def calories(self):
+        return 300
+class Burger(Food):
+    def calories(self):
+        return 250
+
+items=[Pizza("Dominos", 2000), Burger("KFC", 300)]
+for item in items:
+    item.display()
+
+
+
 
 # Q24. Create a parent class Subscription with plan and price.
 #      Add features() that returns an empty list.
@@ -308,6 +410,32 @@ for d in disc:
 #      Each overrides features() to return its list.
 #      Store in a list and loop calling display() on each.
 
+class Subscription:
+    def __init__(self, plan , price):
+        self.plan=plan
+        self.price=price
+    def features(self):
+        return []
+    def display(self):
+        print(f"{self.plan}-{self.price}-{self.features()}")
+class Basic(Subscription):
+    def features(self):
+        return ["stream", "1 screen"]
+class Standard(Subscription):
+    def features(self):
+        return ["stream","2 screens", "HD"]
+class Premium(Subscription):
+    def features(self):
+        return ["Stream", "4 screens", "4K", "Downloads"]
+
+
+items=[Basic("Basic", 100), Standard("standard", 200), Premium("Prem", 300)]
+for item in items:
+    item.display()
+
+
+
+
 # Q25. Create a parent class Game with title.
 #      Add start() that prints "Starting <title>".
 #      Add score(level) that returns 0.
@@ -315,6 +443,34 @@ for d in disc:
 #      PuzzleGame (score = level * 50), RacingGame (score = level * 75).
 #      Each overrides score().
 #      Store in a list, loop through and print title + score(5) for each.
+
+
+class Game:
+    def __init__(self, title):
+        self.title=title
+    def start(self):
+            print(self.title)
+    def score(self,level):
+        return 0
+class ActionGame(Game):
+    def score(self, level):
+        return level * 100
+class PuzzleGame(Game):
+    def score(self, level):
+        return level * 50
+class RacingGame(Game):
+    def score(self, level):
+        return level * 75
+
+
+
+games=[ActionGame("Kiing kong"), PuzzleGame("Puzzle"), RacingGame("racecar")]
+for game in games:
+    print(f"{game.title}-{game.score(5)}")
+
+
+
+
 
 # Q26. Create a parent class Shape with color.
 #      Add area() that returns 0.
@@ -357,6 +513,55 @@ for d in disc:
 #      MaxReport (analyse = max of data).
 #      summary() — defined in parent — prints title + analyse() result.
 #      Store in a list and loop calling summary() on each.
+
+
+# --- HARD (Q31-Q35) ---
+
+# Q31. Create a parent class Printer with brand.
+#      Add print_speed() that returns 0 (pages per minute).
+#      Add summary() in parent that prints: "<brand> prints <print_speed()> pages/min"
+#      Create child classes InkjetPrinter (print_speed = 10),
+#      LaserPrinter (print_speed = 30), DotMatrixPrinter (print_speed = 5).
+#      Each overrides only print_speed(). summary() stays in parent.
+#      Store in a list and loop calling summary() on each.
+
+# Q32. Create a parent class Warehouse with location and capacity.
+#      Add occupancy() that returns 0 (percentage used).
+#      Add status() in parent: prints location + "at <occupancy()>% capacity".
+#      Create child classes FoodWarehouse (occupancy = 85),
+#      ElectronicsWarehouse (occupancy = 60), ClothingWarehouse (occupancy = 40).
+#      Each overrides only occupancy(). status() stays in parent.
+#      Store in a list and loop calling status() on each.
+
+# Q33. Create a parent class Ticket with event and price.
+#      Add service_fee() that returns 0.
+#      Add total() in parent that returns price + service_fee().
+#      Add receipt() in parent that prints event, price, service_fee(), and total().
+#      Create child classes ConcertTicket (fee = 10% of price),
+#      SportsTicket (fee = 5% of price), MovieTicket (fee = 2% of price).
+#      Each overrides only service_fee(). receipt() and total() stay in parent.
+#      Store in a list and loop calling receipt() on each.
+
+# Q34. Create a parent class Robot with name and battery (%).
+#      Add task() that returns "No task".
+#      Add power_usage() that returns 0.
+#      Add report() in parent that prints:
+#      "<name> | Task: <task()> | Power used: <power_usage()>% | Battery left: <battery - power_usage()>%"
+#      Create child classes CleaningRobot (task="Cleaning", power_usage=20),
+#      CookingRobot (task="Cooking", power_usage=35),
+#      SecurityRobot (task="Patrolling", power_usage=15).
+#      Each overrides task() and power_usage(). report() stays in parent.
+#      Store in a list and loop calling report() on each.
+
+# Q35. Create a parent class Investor with name and amount.
+#      Add returns(years) that returns 0.
+#      Add summary(years) in parent that prints:
+#      "<name> invested <amount>, gets back <returns(years)> after <years> years"
+#      Create child classes StockInvestor (returns = amount * 1.12 ** years),
+#      FDInvestor (returns = amount * 1.07 ** years),
+#      GoldInvestor (returns = amount * 1.05 ** years).
+#      Each overrides only returns(years). summary() stays in parent.
+#      Store in a list and loop calling summary(10) on each.
 
 
 # Write your answers below:

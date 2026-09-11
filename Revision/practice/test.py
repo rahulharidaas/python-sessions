@@ -474,25 +474,25 @@
 #     item.display()
 
 
-class Game:
-    def __init__(self, title):
-        self.title=title
-    def start(self):
-            print(self.title)
-    def score(self,level):
-        return 0
-class ActionGame(Game):
-    def score(self, level):
-        return level * 100
-class PuzzleGame(Game):
-    def score(self, level):
-        return level * 50
-class RacingGame(Game):
-    def score(self, level):
-        return level * 75
+# class Game:
+#     def __init__(self, title):
+#         self.title=title
+#     def start(self):
+#             print(self.title)
+#     def score(self,level):
+#         return 0
+# class ActionGame(Game):
+#     def score(self, level):
+#         return level * 100
+# class PuzzleGame(Game):
+#     def score(self, level):
+#         return level * 50
+# class RacingGame(Game):
+#     def score(self, level):
+#         return level * 75
 
 
 
-games=[ActionGame("Kiing kong"), PuzzleGame("Puzzle"), RacingGame("racecar")]
-for game in games:
-    print(f"{game.title}-{game.score(5)}")
+# games=[ActionGame("Kiing kong"), PuzzleGame("Puzzle"), RacingGame("racecar")]
+# for game in games:
+#     print(f"{game.title}-{game.score(5)}")

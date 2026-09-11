@@ -496,3 +496,33 @@
 # games=[ActionGame("Kiing kong"), PuzzleGame("Puzzle"), RacingGame("racecar")]
 # for game in games:
 #     print(f"{game.title}-{game.score(5)}")
+
+
+from abc import ABC, abstractmethod
+# Q1. Create an abstract class Shape with abstract method area().
+#     Create child classes Circle (radius) and Rectangle (width, height).
+#     Each implements area() with correct formula.
+#     Create objects and print area of each.
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius=radius
+    def area(self):
+        area=3.14 * self.radius * self.radius
+        return area
+class Rectangle(Shape):
+    def __init__(self, width , height):
+        self.width=width
+        self.height=height
+    def area(self):
+        area=self.width * self.height
+        return area
+
+items=[Circle(5), Rectangle(3,4)]
+
+for item in items:
+    print(item.area())
